@@ -101,7 +101,8 @@ PYTHON_SETUP_FILE := $(PYTHON_SRC_DIR)/setup.py
 DATA_SRC_DIR := data
 
 # INSTALL DIRS
-INSTALL_DIR=$(DESTDIR)/usr/local/fledge
+INSTALL_PREFIX ?= /usr/local
+INSTALL_DIR := $(DESTDIR)$(INSTALL_PREFIX)/fledge
 PYTHON_INSTALL_DIR=$(INSTALL_DIR)/python
 SCRIPTS_INSTALL_DIR=$(INSTALL_DIR)/scripts
 BIN_INSTALL_DIR=$(INSTALL_DIR)/bin
@@ -475,7 +476,7 @@ install_auth_certificates_script : $(SCRIPT_INSTALL_DIR) $(AUTH_CERTIFICATES_SCR
 
 install_package_update_script : $(SCRIPT_INSTALL_DIR) $(PACKAGE_UPDATE_SCRIPT_SRC)
 	$(CP_DIR) $(PACKAGE_UPDATE_SCRIPT_SRC) $(SCRIPTS_INSTALL_DIR)
-	chmod -R a-w $(SCRIPTS_INSTALL_DIR)/package
+	chmod -R go-w $(SCRIPTS_INSTALL_DIR)/package
 	chmod -R u+x $(SCRIPTS_INSTALL_DIR)/package
 
 install_fledge_mnt_script: $(SCRIPT_INSTALL_DIR) ${FLEDGE_MNT_SCRIPT}
