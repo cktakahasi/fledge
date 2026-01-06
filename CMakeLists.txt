@@ -40,4 +40,5 @@ add_subdirectory(C/tasks/check_updates)
 add_subdirectory(C/tasks/statistics_history)
 add_subdirectory(C/plugins/utils)
 add_subdirectory(C/plugins/north/OMF)
+add_subdirectory(C/plugins/north/demo)
 
