@@ -3,7 +3,7 @@
 # Load this file with: source env.sh
 
 # Fledge installation root
-export FLEDGE_ROOT=/home/cktakahasi/Apps
+export FLEDGE_ROOT=/home/cktakahasi/Apps/fledge
 
 # Path to Fledge executables
 export PATH=$FLEDGE_ROOT/bin:$PATH
